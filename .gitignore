@@ -60,3 +60,9 @@ compile_commands.json
 
 # Build directory
 build/
+
+# Assets
+/assets/
+
+# Binaries
+PopUpClicker
