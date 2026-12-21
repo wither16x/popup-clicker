@@ -43,6 +43,13 @@ void set_os(enum os_type os)
         destroy_os_icon();
         os_icon_texture = LoadTexture("assets/icon_win10.png");
         break;
+    case OS_WIN10:
+        destroy_os_icon();
+        os_icon_texture = LoadTexture("assets/icon_win11.png");
+        break;
+    case OS_WIN11:
+        destroy_os_icon();
+        break;
     }
 }
 
@@ -53,6 +60,10 @@ void destroy_os_icon()
 
 void draw_os_icon()
 {
+    if (curr_os_type == OS_WIN11) {
+        return;
+    }
+
     float scale = 0.5;
     float icon_x = os_icon_texture.width * 2 * scale;
     float icon_y = WINDOW_HEIGHT - os_icon_texture.height * 4 * scale;
@@ -88,7 +99,9 @@ void update_os()
             switch (curr_os_type) {
             case OS_WIN95: curr_os_type = OS_WINXP; break;
             case OS_WINXP: curr_os_type = OS_WIN7; break;
-            case OS_WIN7: curr_os_type = OS_WIN10; break; // TODO: curr_os_type = OS_WIN10
+            case OS_WIN7: curr_os_type = OS_WIN10; break;
+            case OS_WIN10: curr_os_type = OS_WIN11; break;
+            case OS_WIN11: break;
             }
 
             set_os(curr_os_type);

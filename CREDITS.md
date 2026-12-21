@@ -43,7 +43,6 @@
 
 ### Icons
 
-* Windows XP threads: from https://fwwiesbaden.de, server was not available when I tried to copy the image link
 * Windows 7 threads: https://images.tips.net/S15/Figs/T12164F1.png
 * Windows 10 threads: https://support.us.vaio.com/wp-content/uploads/2016/07/250-3-600x549.png
 * Windows XP autoclicker: https://guidebookgallery.org/pics/gui/settings/mouse/winxppro-1-1.png
@@ -51,6 +50,7 @@
 * Windows 10 autoclicker: https://1214119.sites.myregisteredsite.com/lessons/win10/basics/dialog-mouseproperties-win10cu.png
 * Windows XP icon: https://www.rw-designer.com/icon-image/18835-48x48x32.png
 * Windows 7 icon: https://www.rw-designer.com/icon-image/18838-48x48x32.png
+* Windows 11 icon: https://fr.wikipedia.org/wiki/Windows_11
 
 ## Fonts
 
