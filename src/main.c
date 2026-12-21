@@ -2,14 +2,15 @@
 #include "background.h"
 #include "window.h"
 #include "popup.h"
-
-#define MIN(x, y) (((x) < (y)) ? (x) : (y))
+#include "utils.h"
 
 static void update()
 {
     if (IsKeyPressed(KEY_F11)) {
         ToggleFullscreen();
     }
+
+    update_popup();
 }
 
 int main()
@@ -39,7 +40,8 @@ int main()
 
             float scale = MIN(
                 (float)GetScreenWidth()  / WINDOW_WIDTH,
-                (float)GetScreenHeight() / WINDOW_HEIGHT);
+                (float)GetScreenHeight() / WINDOW_HEIGHT
+            );
 
             DrawTexturePro(
                 target_texture.texture,

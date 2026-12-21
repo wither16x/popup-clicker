@@ -1,10 +1,28 @@
 #include "popup.h"
+#include "mouse.h"
 #include "window.h"
 #include <raylib.h>
+#include <stdio.h>
 
 int popup_clicks = 0;
 
 static Texture2D popup_texture;
+
+static bool is_popup_clicked()
+{
+    float popup_x = WINDOW_WIDTH / 2. - popup_texture.width / 2.;
+    float popup_y = WINDOW_HEIGHT / 2. - popup_texture.height / 2.;
+
+    Rectangle texture_area = {
+        popup_x,
+        popup_y,
+        (float)popup_texture.width,
+        (float)popup_texture.height
+    };
+
+    return CheckCollisionPointRec(get_virtual_mouse_pos(), texture_area)
+        && IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
+}
 
 void create_popup()
 {
@@ -18,9 +36,20 @@ void draw_popup()
         WINDOW_HEIGHT / 2 - popup_texture.height / 2,
         WHITE
     );
+
+    char buf[255];
+    snprintf(buf, sizeof(buf), "Score: %d", popup_clicks);
+    DrawText(buf, 10, 10, 20, WHITE);
 }
 
 void destroy_popup()
 {
     UnloadTexture(popup_texture);
+}
+
+void update_popup()
+{
+    if (is_popup_clicked()) {
+        ++popup_clicks;
+    }
 }

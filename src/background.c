@@ -12,7 +12,7 @@ void create_background()
 
 void draw_background()
 {
-    float scale = fminf(
+    float scale = fmaxf(
         (float)WINDOW_WIDTH  / bg_texture.width,
         (float)WINDOW_HEIGHT / bg_texture.height
     );
