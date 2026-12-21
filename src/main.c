@@ -1,12 +1,22 @@
+/*
+    Options for developers:
+
+        --no-startup-sfx        : disable sound effect on startup
+        --no-shutdown-sfx       : disable sound effect on shutdown
+*/
+
 #include <raylib.h>
+#include <string.h>
 #include "background.h"
 #include "font.h"
 #include "sfx.h"
+#include "shop.h"
 #include "window.h"
 #include "popup.h"
 #include "utils.h"
 
 static bool startup = true;
+static bool shutdown_sfx = true;
 
 static void update()
 {
@@ -68,6 +78,7 @@ static void render(RenderTexture2D *target_texture)
     BeginTextureMode(*target_texture);
         ClearBackground(BLACK);
         draw_background();
+        draw_shop_icon();
         draw_popup();
     EndTextureMode();
 
@@ -76,8 +87,22 @@ static void render(RenderTexture2D *target_texture)
     EndDrawing();
 }
 
-int main()
+int main(int argc, char *argv[])
 {
+    if (argc <= 1) {
+        goto skip_args;
+    }
+
+    for (int arg = 0; arg < argc; arg++) {
+        if (strcmp(argv[arg], "--no-startup-sfx") == 0) {
+            startup = false;
+        }
+        if (strcmp(argv[arg], "--no-shutdown-sfx") == 0) {
+            shutdown_sfx = false;
+        }
+    }
+
+skip_args:
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Pop-Up Clicker");
     SetWindowMinSize(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -87,6 +112,7 @@ int main()
 
     set_background(BG_WIN95);
     create_popup();
+    create_shop_icon();
 
     RenderTexture2D target_texture = LoadRenderTexture(WINDOW_WIDTH, WINDOW_HEIGHT);
     SetTextureFilter(target_texture.texture, TEXTURE_FILTER_POINT);
@@ -97,10 +123,13 @@ int main()
         render(&target_texture);
     }
 
-    play_sfx(SFXT_SHUTDOWN);
-    wait_sfx(SFXT_SHUTDOWN);
+    if (shutdown_sfx) {
+        play_sfx(SFXT_SHUTDOWN);
+        wait_sfx(SFXT_SHUTDOWN);
+    }
 
     destroy_background();
+    destroy_shop_icon();
     destroy_popup();
     destroy_font();
     UnloadRenderTexture(target_texture);
