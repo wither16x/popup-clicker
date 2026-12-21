@@ -97,6 +97,9 @@ int main()
         render(&target_texture);
     }
 
+    play_sfx(SFXT_SHUTDOWN);
+    wait_sfx(SFXT_SHUTDOWN);
+
     destroy_background();
     destroy_popup();
     destroy_font();
