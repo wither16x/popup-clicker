@@ -36,11 +36,14 @@
 ### Backgrounds
 
 * Windows XP: https://guidebookgallery.org/pics/gui/desktop/empty/winxppro.png
+* Windows 7: https://betawiki.net/images/thumb/d/d9/Windows-7-SP1-Desktop.png/800px-Windows-7-SP1-Desktop.png?20250908092719
 
 ### Icons
 
 * Windows XP threads: from https://fwwiesbaden.de, server was not available when I tried to copy the image link
+* Windows 7 threads: https://images.tips.net/S15/Figs/T12164F1.png
 * Windows XP autoclicker: https://guidebookgallery.org/pics/gui/settings/mouse/winxppro-1-1.png
+* Windows 7 autoclicker: https://cataloglasopa920.weebly.com/calibrate-mouse-pointer-windows-7.html
 * Windows XP icon: https://www.rw-designer.com/icon-image/18835-48x48x32.png
 * Windows 7 icon: https://www.rw-designer.com/icon-image/18838-48x48x32.png
 
@@ -48,3 +51,4 @@
 
 * Windows 95: https://www.dafont.com/w95fa.font
 * Windows XP: https://www.cufonfonts.com/font/tahoma
+* Windows 7: https://www.cufonfonts.com/font/segoe-ui-4

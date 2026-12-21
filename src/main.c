@@ -45,6 +45,10 @@ static void update()
         break;
     case OS_WIN7:
         set_popup(POPUP_WIN7);
+        set_current_font(FONT_WIN7);
+        set_current_background(BG_WIN7);
+        set_threads_icon(THREADS_WIN7);
+        set_autoclicker_icon(AUTOCLICKER_WIN7);
         break;
     }
 

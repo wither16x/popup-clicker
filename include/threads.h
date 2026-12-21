@@ -2,6 +2,7 @@
 
 constexpr const char THREADS_WIN95[] = "assets/thread_icon_win95.png";
 constexpr const char THREADS_WINXP[] = "assets/thread_icon_winxp.png";
+constexpr const char THREADS_WIN7[] = "assets/thread_icon_win7.png";
 
 void create_threads_icon();
 void destroy_threads_icon();
