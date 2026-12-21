@@ -43,6 +43,9 @@ static void update()
         set_threads_icon(THREADS_WINXP);
         set_autoclicker_icon(AUTOCLICKER_WINXP);
         break;
+    case OS_WIN7:
+        set_popup(POPUP_WIN7);
+        break;
     }
 
     update_threads();

@@ -2,6 +2,7 @@
 
 constexpr const char POPUP_WIN95[] = "assets/win95.png";
 constexpr const char POPUP_WINXP[] = "assets/winxp.png";
+constexpr const char POPUP_WIN7[] = "assets/win7.png";
 
 extern int popup_clicks;
 

@@ -10,16 +10,18 @@
 
 * Windows 95: https://www.myinstants.com/en/instant/windows-95-error-sound-40450
 * Windows XP: https://www.myinstants.com/en/instant/windows-xp-critical-error-full-version-77264/
+* Windows 7: https://www.myinstants.com/en/instant/windows-7-error-sound-73457/
 
 ### Startup
 
-* Windows 95: https://www.windowsdigitals.com/windows-all-startup-sounds/
+* Windows 95 and Windows 7: https://www.windowsdigitals.com/windows-all-startup-sounds/
 * Windows XP: https://www.myinstants.com/en/instant/windows-xp-startup-sound-58970/
 
 ### Shutdown
 
 * Windows 95: https://www.myinstants.com/en/instant/windows-95-shutdown-taaadddaaa-21368/
 * Windows XP: https://www.myinstants.com/en/instant/windows-xp-shutdown-sound-mp3-files-63600/
+* Windows 7: https://deadsounds.com/windows-7-shutdown-sound
 
 ### Misceallenous
 
@@ -39,6 +41,8 @@
 
 * Windows XP threads: from https://fwwiesbaden.de, server was not available when I tried to copy the image link
 * Windows XP autoclicker: https://guidebookgallery.org/pics/gui/settings/mouse/winxppro-1-1.png
+* Windows XP icon: https://www.rw-designer.com/icon-image/18835-48x48x32.png
+* Windows 7 icon: https://www.rw-designer.com/icon-image/18838-48x48x32.png
 
 ## Fonts
 

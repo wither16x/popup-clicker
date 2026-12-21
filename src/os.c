@@ -7,7 +7,7 @@
 #include <raylib.h>
 #include <stdio.h>
 
-static int price = 1000;
+static int price = 2000;
 static Texture2D os_icon_texture;
 static enum os_type curr_os_type = OS_WIN95;
 
