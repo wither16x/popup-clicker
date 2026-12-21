@@ -36,6 +36,11 @@ void set_os(enum os_type os)
         os_icon_texture = LoadTexture("assets/icon_winxp.png");
         break;
     case OS_WINXP:
+        destroy_os_icon();
+        os_icon_texture = LoadTexture("assets/icon_win7.png");
+        break;
+    case OS_WIN7:
+        // TODO: Windows 10 icon
         break;
     }
 }
@@ -79,9 +84,13 @@ void update_os()
             popup_clicks -= price;
             price *= 2;
 
-            if (curr_os_type == OS_WIN95) {
-                curr_os_type = OS_WINXP;
+            switch (curr_os_type) {
+            case OS_WIN95: curr_os_type = OS_WINXP; break;
+            case OS_WINXP: curr_os_type = OS_WIN7; break;
+            case OS_WIN7: break; // TODO: curr_os_type = OS_WIN10
             }
+
+            set_os(curr_os_type);
 
             play_sfx(SFXT_STARTUP);
         } else {

@@ -2,7 +2,8 @@
 
 enum os_type {
     OS_WIN95,
-    OS_WINXP
+    OS_WINXP,
+    OS_WIN7
 };
 
 void set_os(enum os_type os);
