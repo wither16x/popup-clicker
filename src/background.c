@@ -2,20 +2,27 @@
 #include "window.h"
 #include <math.h>
 #include <raylib.h>
+#include <stdlib.h>
 #include <string.h>
 
 static Texture2D bg_texture;
-static enum bg_type curr_bg_type;
+static char *curr_path;
 
-void set_background(const char *path)
+void init_background()
 {
-    UnloadTexture(bg_texture);
-    bg_texture = LoadTexture(path);
+    bg_texture = LoadTexture(BG_WIN95);
+    curr_path = malloc(strlen(BG_WIN95) + 1);
+    strcpy(curr_path, BG_WIN95);
+}
 
-    if (strcmp(path, BG_WIN95) == 0) {
-        curr_bg_type = BGT_WIN95;
-    } else {
-        curr_bg_type = BGT_UNKNOWN;
+void set_current_background(const char *path)
+{
+    if (curr_path && strcmp(curr_path, path) != 0) {
+        UnloadTexture(bg_texture);
+        bg_texture = LoadTexture(path);
+        free(curr_path);
+        curr_path = malloc(strlen(path) + 1);
+        strcpy(curr_path, path);
     }
 }
 
@@ -35,11 +42,6 @@ void draw_background()
         scale,
         WHITE
     );
-}
-
-enum bg_type get_background_type()
-{
-    return curr_bg_type;
 }
 
 void destroy_background()

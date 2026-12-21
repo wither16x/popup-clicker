@@ -1,15 +1,11 @@
 #pragma once
 
 constexpr const char BG_WIN95[] = "assets/bg_win95.png";
+constexpr const char BG_WINXP[] = "assets/bg_winxp.png";
 
-enum bg_type {
-    BGT_UNKNOWN, // should never happen
-    BGT_WIN95,
-};
-
-void set_background(const char *path);
+void init_background();
+void set_current_background(const char *path);
 void draw_background();
-enum bg_type get_background_type();
 
 /*
     To be called at the end.

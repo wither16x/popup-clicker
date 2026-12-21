@@ -6,26 +6,28 @@
 #include "font.h"
 #include "popup.h"
 #include "sfx.h"
-#include "window.h"
 #include "mouse.h"
 #include <raylib.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 int thread_count = 0;
 static int price = 100;
 static Texture2D threads_icon_texture;
+static char *curr_path;
 
 static bool is_icon_clicked()
 {
     float scale = 0.5;
-    float icon_x = WINDOW_WIDTH - (threads_icon_texture.width + 20) * scale;
-    float icon_y = threads_icon_texture.height * scale;
+    float icon_x = 0;
+    float icon_y = 0;
 
     Rectangle texture_area = {
         icon_x,
         icon_y,
-        (float)threads_icon_texture.width,
-        (float)threads_icon_texture.height
+        (float)threads_icon_texture.width * scale,
+        (float)threads_icon_texture.height * scale
     };
 
     return CheckCollisionPointRec(get_virtual_mouse_pos(), texture_area)
@@ -34,7 +36,9 @@ static bool is_icon_clicked()
 
 void create_threads_icon()
 {
-    threads_icon_texture = LoadTexture("assets/thread_icon_win95.png");
+    threads_icon_texture = LoadTexture(THREADS_WIN95);
+    curr_path = malloc(strlen(THREADS_WIN95) + 1);
+    strcpy(curr_path, THREADS_WIN95);
 }
 
 void destroy_threads_icon()
@@ -45,8 +49,8 @@ void destroy_threads_icon()
 void draw_threads_icon()
 {
     float scale = 0.5;
-    float icon_x = WINDOW_WIDTH - (threads_icon_texture.width + 20) * scale;
-    float icon_y = threads_icon_texture.height * scale;
+    float icon_x = 0;
+    float icon_y = 0;
 
     DrawTextureEx(threads_icon_texture,
         (Vector2){
@@ -88,5 +92,16 @@ void update_threads()
         } else {
             play_sfx(SFXT_ERROR);
         }
+    }
+}
+
+void set_threads_icon(const char *path)
+{
+    if (curr_path && strcmp(curr_path, path) != 0) {
+        UnloadTexture(threads_icon_texture);
+        threads_icon_texture = LoadTexture(path);
+        free(curr_path);
+        curr_path = malloc(strlen(path) + 1);
+        strcpy(curr_path, path);
     }
 }

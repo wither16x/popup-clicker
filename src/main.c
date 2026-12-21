@@ -6,10 +6,12 @@
 */
 
 #include <raylib.h>
+#include <stdlib.h>
 #include <string.h>
 #include "autoclicker.h"
 #include "background.h"
 #include "font.h"
+#include "os.h"
 #include "sfx.h"
 #include "threads.h"
 #include "timer.h"
@@ -26,13 +28,27 @@ static void update()
         ToggleFullscreen();
     }
 
-    if (get_background_type() == BGT_WIN95) {
+    switch (get_os_type()) {
+    case OS_WIN95:
+        set_popup(POPUP_WIN95);
         set_current_font(FONT_WIN95);
+        set_current_background(BG_WIN95);
+        set_threads_icon(THREADS_WIN95);
+        set_autoclicker_icon(AUTOCLICKER_WIN95);
+        break;
+    case OS_WINXP:
+        set_popup(POPUP_WINXP);
+        set_current_font(FONT_WINXP);
+        set_current_background(BG_WINXP);
+        set_threads_icon(THREADS_WINXP);
+        set_autoclicker_icon(AUTOCLICKER_WINXP);
+        break;
     }
 
     update_threads();
     update_timer();
     update_autoclicker();
+    update_os();
     update_popup();
 }
 
@@ -85,6 +101,7 @@ static void render(RenderTexture2D *target_texture)
         draw_background();
         draw_threads_icon();
         draw_autoclicker_icon();
+        draw_os_icon();
         draw_popup();
     EndTextureMode();
 
@@ -106,6 +123,9 @@ int main(int argc, char *argv[])
         if (strcmp(argv[arg], "--no-shutdown-sfx") == 0) {
             shutdown_sfx = false;
         }
+        if (strcmp(argv[arg], "--start-clicks") == 0) {
+            popup_clicks = atoi(argv[arg + 1]);
+        }
     }
 
 skip_args:
@@ -116,7 +136,9 @@ skip_args:
     InitAudioDevice();
     create_sfx();
 
-    set_background(BG_WIN95);
+    set_os(OS_WIN95);
+    init_background();
+    init_font();
     create_popup();
     create_threads_icon();
     create_autoclicker_icon();
@@ -138,6 +160,7 @@ skip_args:
     destroy_background();
     destroy_threads_icon();
     destroy_autoclicker_icon();
+    destroy_os_icon();
     destroy_popup();
     destroy_font();
     UnloadRenderTexture(target_texture);

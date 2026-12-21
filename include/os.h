@@ -1,0 +1,13 @@
+#pragma once
+
+enum os_type {
+    OS_WIN95,
+    OS_WINXP
+};
+
+void set_os(enum os_type os);
+void destroy_os_icon();
+void draw_os_icon();
+void update_os();
+
+enum os_type get_os_type();

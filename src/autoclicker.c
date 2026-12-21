@@ -10,10 +10,13 @@
 #include "mouse.h"
 #include <raylib.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 int cps = 0;
 static int price = 250;
 static Texture2D autoclicker_icon_texture;
+static char *curr_path;
 
 static bool is_icon_clicked()
 {
@@ -34,7 +37,9 @@ static bool is_icon_clicked()
 
 void create_autoclicker_icon()
 {
-    autoclicker_icon_texture = LoadTexture("assets/autoclicker_icon_win95.png");
+    autoclicker_icon_texture = LoadTexture(AUTOCLICKER_WIN95);
+    curr_path = malloc(strlen(AUTOCLICKER_WIN95) + 1);
+    strcpy(curr_path, AUTOCLICKER_WIN95);
 }
 
 void destroy_autoclicker_icon()
@@ -88,5 +93,16 @@ void update_autoclicker()
         } else {
             play_sfx(SFXT_ERROR);
         }
+    }
+}
+
+void set_autoclicker_icon(const char *path)
+{
+    if (curr_path && strcmp(curr_path, path) != 0) {
+        UnloadTexture(autoclicker_icon_texture);
+        autoclicker_icon_texture = LoadTexture(path);
+        free(curr_path);
+        curr_path = malloc(strlen(path) + 1);
+        strcpy(curr_path, path);
     }
 }

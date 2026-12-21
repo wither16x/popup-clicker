@@ -11,6 +11,13 @@ Font *get_current_font()
     return &current_font;
 }
 
+void init_font()
+{
+    current_font = LoadFont(FONT_WIN95);
+    curr_path = malloc(strlen(FONT_WIN95) + 1);
+    strcpy(curr_path, FONT_WIN95);
+}
+
 void set_current_font(const char *path)
 {
     if (curr_path && strcmp(curr_path, path) != 0) {
