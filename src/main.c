@@ -1,6 +1,7 @@
 #include <raylib.h>
 #include "background.h"
 #include "font.h"
+#include "sfx.h"
 #include "window.h"
 #include "popup.h"
 #include "utils.h"
@@ -57,6 +58,9 @@ int main()
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Pop-Up Clicker");
     SetWindowMinSize(WINDOW_WIDTH, WINDOW_HEIGHT);
 
+    InitAudioDevice();
+    create_sfx();
+
     set_background(BG_WIN95);
     create_popup();
 
@@ -73,5 +77,7 @@ int main()
     destroy_popup();
     destroy_font();
     UnloadRenderTexture(target_texture);
+    destroy_sfx();
+    CloseAudioDevice();
     CloseWindow();
 }

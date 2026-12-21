@@ -1,6 +1,7 @@
 #include "popup.h"
 #include "font.h"
 #include "mouse.h"
+#include "sfx.h"
 #include "window.h"
 #include <raylib.h>
 #include <stdio.h>
@@ -60,6 +61,7 @@ void destroy_popup()
 void update_popup()
 {
     if (is_popup_clicked()) {
+        play_sfx(SFXT_POPUP_CLICK);
         ++popup_clicks;
     }
 }
