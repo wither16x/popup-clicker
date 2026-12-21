@@ -3,7 +3,8 @@
 enum sfx_type {
     SFXT_POPUP_CLICK,
     SFXT_STARTUP,
-    SFXT_SHUTDOWN
+    SFXT_SHUTDOWN,
+    SFXT_ERROR
 };
 
 void create_sfx();

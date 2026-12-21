@@ -10,7 +10,7 @@
 #include "background.h"
 #include "font.h"
 #include "sfx.h"
-#include "shop.h"
+#include "threads.h"
 #include "window.h"
 #include "popup.h"
 #include "utils.h"
@@ -28,6 +28,7 @@ static void update()
         set_current_font(FONT_WIN95);
     }
 
+    update_threads();
     update_popup();
 }
 
@@ -78,7 +79,7 @@ static void render(RenderTexture2D *target_texture)
     BeginTextureMode(*target_texture);
         ClearBackground(BLACK);
         draw_background();
-        draw_shop_icon();
+        draw_threads_icon();
         draw_popup();
     EndTextureMode();
 
@@ -112,7 +113,7 @@ skip_args:
 
     set_background(BG_WIN95);
     create_popup();
-    create_shop_icon();
+    create_threads_icon();
 
     RenderTexture2D target_texture = LoadRenderTexture(WINDOW_WIDTH, WINDOW_HEIGHT);
     SetTextureFilter(target_texture.texture, TEXTURE_FILTER_POINT);
@@ -129,7 +130,7 @@ skip_args:
     }
 
     destroy_background();
-    destroy_shop_icon();
+    destroy_threads_icon();
     destroy_popup();
     destroy_font();
     UnloadRenderTexture(target_texture);
