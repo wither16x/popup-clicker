@@ -1,8 +1,10 @@
 #include "popup.h"
+#include "font.h"
 #include "mouse.h"
 #include "window.h"
 #include <raylib.h>
 #include <stdio.h>
+#include <string.h>
 
 int popup_clicks = 0;
 
@@ -39,7 +41,15 @@ void draw_popup()
 
     char buf[255];
     snprintf(buf, sizeof(buf), "Score: %d", popup_clicks);
-    DrawText(buf, 10, 10, 20, WHITE);
+    DrawTextEx(
+        *get_current_font(),
+        buf,
+        (Vector2){
+            WINDOW_WIDTH - 20 * ((float)strlen(buf) / 2) - 20,
+            0
+        },
+        20, 2.0, WHITE
+    );
 }
 
 void destroy_popup()
