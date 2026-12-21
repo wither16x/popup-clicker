@@ -6,6 +6,8 @@
 #include "popup.h"
 #include "utils.h"
 
+static bool startup = true;
+
 static void update()
 {
     if (IsKeyPressed(KEY_F11)) {
@@ -19,36 +21,58 @@ static void update()
     update_popup();
 }
 
-static void render(RenderTexture2D target_texture)
+static void draw(RenderTexture2D *target_texture)
 {
-    BeginTextureMode(target_texture);
+    ClearBackground(BLACK);
+
+    float scale = MIN(
+        (float)GetScreenWidth()  / WINDOW_WIDTH,
+        (float)GetScreenHeight() / WINDOW_HEIGHT
+    );
+
+    DrawTexturePro(
+        target_texture->texture,
+        (Rectangle){
+            0.0f,
+            0.0f,
+            (float)target_texture->texture.width,
+            -(float)target_texture->texture.height
+        },
+        (Rectangle){
+            (GetScreenWidth()  - WINDOW_WIDTH  * scale) * 0.5f,
+            (GetScreenHeight() - WINDOW_HEIGHT * scale) * 0.5f,
+            WINDOW_WIDTH * scale,
+            WINDOW_HEIGHT * scale},
+        (Vector2){0, 0}, 0.0f, WHITE);
+}
+
+static void render(RenderTexture2D *target_texture)
+{
+    /*
+        When the game starts, the background displays, the sound plays and next
+        the interactive elements appear.
+    */
+    if (startup) {
+        BeginTextureMode(*target_texture);
+            ClearBackground(BLACK);
+            draw_background();
+        EndTextureMode();
+        BeginDrawing();
+            draw(target_texture);
+        EndDrawing();
+        play_sfx(SFXT_STARTUP);
+        wait_sfx(SFXT_STARTUP);
+        startup = false;
+    }
+
+    BeginTextureMode(*target_texture);
         ClearBackground(BLACK);
         draw_background();
         draw_popup();
     EndTextureMode();
 
     BeginDrawing();
-        ClearBackground(BLACK);
-
-        float scale = MIN(
-            (float)GetScreenWidth()  / WINDOW_WIDTH,
-            (float)GetScreenHeight() / WINDOW_HEIGHT
-        );
-
-        DrawTexturePro(
-            target_texture.texture,
-            (Rectangle){
-                0.0f,
-                0.0f,
-                (float)target_texture.texture.width,
-                -(float)target_texture.texture.height
-            },
-            (Rectangle){
-                (GetScreenWidth()  - WINDOW_WIDTH  * scale) * 0.5f,
-                (GetScreenHeight() - WINDOW_HEIGHT * scale) * 0.5f,
-                WINDOW_WIDTH * scale,
-                WINDOW_HEIGHT * scale},
-            (Vector2){0, 0}, 0.0f, WHITE);
+        draw(target_texture);
     EndDrawing();
 }
 
@@ -70,7 +94,7 @@ int main()
     SetTargetFPS(60);
     while (!WindowShouldClose()) {
         update();
-        render(target_texture);
+        render(&target_texture);
     }
 
     destroy_background();
