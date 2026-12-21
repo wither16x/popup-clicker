@@ -57,6 +57,11 @@ static void update()
         set_threads_icon(THREADS_WIN10);
         set_autoclicker_icon(AUTOCLICKER_WIN10);
         break;
+    case OS_WIN11:
+        set_popup(POPUP_WIN11);
+        set_current_font(FONT_WIN11);
+        set_current_background(BG_WIN11);
+        break;
     }
 
     update_threads();

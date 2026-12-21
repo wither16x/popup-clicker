@@ -15,7 +15,7 @@
 
 ### Startup
 
-* Windows 95 and Windows 7: https://www.windowsdigitals.com/windows-all-startup-sounds/
+* Windows 95, Windows 7 and Windows 11: https://www.windowsdigitals.com/windows-all-startup-sounds/
 * Windows XP: https://www.myinstants.com/en/instant/windows-xp-startup-sound-58970/
 
 ### Shutdown
@@ -24,6 +24,7 @@
 * Windows XP: https://www.myinstants.com/en/instant/windows-xp-shutdown-sound-mp3-files-63600/
 * Windows 7: https://deadsounds.com/windows-7-shutdown-sound
 * Windows 10: https://www.myinstants.com/en/instant/windows-10-shutdown-sound-79385/
+* Windows 11: https://voicechanger.easeus.com/soundboards/sounds/windows-11-shutdown-win11shutdown
 
 ### Misceallenous
 
@@ -40,6 +41,7 @@
 * Windows XP: https://guidebookgallery.org/pics/gui/desktop/empty/winxppro.png
 * Windows 7: https://betawiki.net/images/thumb/d/d9/Windows-7-SP1-Desktop.png/800px-Windows-7-SP1-Desktop.png?20250908092719
 * Windows 10: https://www.windowslatest.com/wp-content/uploads/2018/05/Windows-10-blank-desktop.jpg
+* Windows 11: https://www.needsomefun.net/wp-content/uploads/2026/07/Windows-11-Empty-Desktop-758x505.webp
 
 ### Icons
 
@@ -57,3 +59,4 @@
 * Windows 95: https://www.dafont.com/w95fa.font
 * Windows XP: https://www.cufonfonts.com/font/tahoma
 * Windows 7: https://www.cufonfonts.com/font/segoe-ui-4
+* Windows 11: https://www.cufonfonts.com/font/segoe-ui-variable

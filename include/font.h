@@ -5,6 +5,7 @@
 constexpr const char FONT_WIN95[] = "assets/font_win95/W95FA-Bold.otf";
 constexpr const char FONT_WINXP[] = "assets/tahoma.ttf";
 constexpr const char FONT_WIN7[] = "assets/font_win7/Segoe UI Bold.ttf";
+constexpr const char FONT_WIN11[] = "assets/SegoeUIVF.ttf";
 
 Font *get_current_font();
 
