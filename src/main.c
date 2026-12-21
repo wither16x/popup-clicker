@@ -7,10 +7,12 @@
 
 #include <raylib.h>
 #include <string.h>
+#include "autoclicker.h"
 #include "background.h"
 #include "font.h"
 #include "sfx.h"
 #include "threads.h"
+#include "timer.h"
 #include "window.h"
 #include "popup.h"
 #include "utils.h"
@@ -29,6 +31,8 @@ static void update()
     }
 
     update_threads();
+    update_timer();
+    update_autoclicker();
     update_popup();
 }
 
@@ -80,6 +84,7 @@ static void render(RenderTexture2D *target_texture)
         ClearBackground(BLACK);
         draw_background();
         draw_threads_icon();
+        draw_autoclicker_icon();
         draw_popup();
     EndTextureMode();
 
@@ -114,6 +119,7 @@ skip_args:
     set_background(BG_WIN95);
     create_popup();
     create_threads_icon();
+    create_autoclicker_icon();
 
     RenderTexture2D target_texture = LoadRenderTexture(WINDOW_WIDTH, WINDOW_HEIGHT);
     SetTextureFilter(target_texture.texture, TEXTURE_FILTER_POINT);
@@ -131,6 +137,7 @@ skip_args:
 
     destroy_background();
     destroy_threads_icon();
+    destroy_autoclicker_icon();
     destroy_popup();
     destroy_font();
     UnloadRenderTexture(target_texture);

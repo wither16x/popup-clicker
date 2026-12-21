@@ -34,7 +34,7 @@ static bool is_icon_clicked()
 
 void create_threads_icon()
 {
-    threads_icon_texture = LoadTexture("assets/thread_icon.png");
+    threads_icon_texture = LoadTexture("assets/thread_icon_win95.png");
 }
 
 void destroy_threads_icon()
