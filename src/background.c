@@ -41,3 +41,8 @@ enum bg_type get_background_type()
 {
     return curr_bg_type;
 }
+
+void destroy_background()
+{
+    UnloadTexture(bg_texture);
+}

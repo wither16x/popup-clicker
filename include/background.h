@@ -10,3 +10,8 @@ enum bg_type {
 void set_background(const char *path);
 void draw_background();
 enum bg_type get_background_type();
+
+/*
+    To be called at the end.
+*/
+void destroy_background();

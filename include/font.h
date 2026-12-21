@@ -11,3 +11,8 @@ Font *get_current_font();
     at PATH.
 */
 void set_current_font(const char *path);
+
+/*
+    To be called at the end.
+*/
+void destroy_font();

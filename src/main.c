@@ -69,7 +69,9 @@ int main()
         render(target_texture);
     }
 
+    destroy_background();
     destroy_popup();
+    destroy_font();
     UnloadRenderTexture(target_texture);
     CloseWindow();
 }
