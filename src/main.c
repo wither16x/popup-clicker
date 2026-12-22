@@ -131,6 +131,8 @@ static void render(RenderTexture2D *target_texture)
 
 int main(int argc, char *argv[])
 {
+    SetTraceLogLevel(LOG_ERROR);
+
     if (argc <= 1) {
         goto skip_args;
     }
