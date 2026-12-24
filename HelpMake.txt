@@ -1,0 +1,22 @@
+# HelpMake Configuration
+# hm -b                 Builds the project
+# hm -b --config game   Builds Config 'game' and run it
+
+Dependency: raylib {
+    Git: https://github.com/raysan5/raylib
+    Tag: master
+    Build: make -C src
+    Include: src
+    LinkFlags: build/HelpMake/dep/raylib/src/libraylib.a -lm -lpthread
+    win: LinkFlags: -lwinmm -lgdi32 -lopengl32 -lshell32 -lole32
+    linux: LinkFlags: -lGL -ldl -lrt -lX11
+}
+
+Config: game {
+    Output: PopUpClicker
+    Depends: raylib
+
+    Run: true
+    InputFiles: src/*.c
+    Includes: include
+}

@@ -1,6 +1,6 @@
 # Pop-Up Clicker
 
-![logo](/assets/cover.png)
+![logo](cover.png)
 
 Click on the pop-up to earn points!
 
